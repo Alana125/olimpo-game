@@ -94,7 +94,7 @@
 
         .god-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 20px;
         }
 
@@ -144,7 +144,14 @@
         }
 
         .god-card.poseidon {
-            background-image: url("assets/espacoposeidon.jpg");
+            background-image:
+                url("assets/espacoposeidon.jpg"),
+                radial-gradient(circle at 18% 24%, rgba(196, 250, 255, .9) 0 2px, transparent 3px),
+                radial-gradient(circle at 76% 32%, rgba(196, 250, 255, .7) 0 3px, transparent 4px),
+                radial-gradient(circle at 58% 18%, rgba(196, 250, 255, .65) 0 2px, transparent 3px),
+                radial-gradient(circle at 84% 58%, rgba(196, 250, 255, .7) 0 2px, transparent 3px),
+                radial-gradient(ellipse at 48% 0%, rgba(44, 205, 222, .55), transparent 62%),
+                linear-gradient(180deg, #07546e 0%, #08728a 38%, #073b68 72%, #071d43 100%);
         }
 
         .god-portrait {
@@ -208,6 +215,20 @@
             pointer-events: none;
         }
 
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
         .hud-chip,
         .hud-button {
             min-height: 42px;
@@ -237,9 +258,12 @@
         #boss-hud {
             position: fixed;
             z-index: 4;
-            top: 66px;
+            top: 70px;
             left: 50%;
-            width: min(520px, calc(100% - 32px));
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            width: min(760px, calc(100% - 32px));
             transform: translateX(-50%);
             pointer-events: none;
         }
@@ -248,9 +272,18 @@
             margin-bottom: 6px;
             color: #fff1bd;
             font-family: Georgia, serif;
-            font-size: 16px;
+            font-size: 13px;
             font-weight: 800;
-            text-align: center;
+            text-shadow: 0 2px 8px #160d1d;
+        }
+
+        .health-panel.player .boss-name,
+        .health-panel.player .boss-bar {
+            text-align: right;
+        }
+
+        .health-panel.player .boss-bar {
+            transform: scaleX(-1);
             text-shadow: 0 2px 8px #160d1d;
         }
 
@@ -268,6 +301,67 @@
             height: 100%;
             background: linear-gradient(90deg, #b72f50, #ed5b57);
             transition: width .25s ease;
+        }
+
+        #player-health {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #d9a83b, #fff1a8);
+            transition: width .2s ease;
+        }
+
+        .storm-meter {
+            grid-column: 1 / -1;
+            width: min(390px, 100%);
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .storm-meter-label {
+            margin: 0 0 4px;
+            color: #d7efff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .1em;
+            text-shadow: 0 2px 8px #160d1d;
+        }
+
+        .storm-meter .boss-bar {
+            height: 10px;
+            border-color: #b7dcff;
+        }
+
+        #storm-charge {
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #318bff, #d9fbff, #ffd85f);
+            transition: width .2s ease;
+        }
+
+        .combat-keys {
+            margin: 4px 0 0;
+            color: #eef4ff;
+            font-size: 11px;
+            text-shadow: 0 2px 8px #160d1d;
+        }
+
+        #boss-controls-banner {
+            position: fixed;
+            z-index: 5;
+            bottom: 24px;
+            left: 50%;
+            width: min(680px, calc(100% - 32px));
+            transform: translateX(-50%);
+            padding: 13px 18px;
+            border: 1px solid rgba(255, 226, 138, .72);
+            border-radius: 16px;
+            background: rgba(20, 13, 36, .92);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, .48);
+            color: #fff1bd;
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1.5;
+            text-align: center;
         }
 
         #game-over {
@@ -312,6 +406,17 @@
             font-weight: 800;
         }
 
+        .phase-two-tests {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .phase-two-button {
+            margin-top: 24px;
+        }
+
         .primary-button:hover,
         .primary-button:focus-visible {
             background: #fff0bd;
@@ -338,6 +443,11 @@
                 min-height: 260px;
             }
 
+            .phase-two-tests {
+                flex-direction: column;
+                align-items: center;
+            }
+
             .god-portrait {
                 height: 130px;
             }
@@ -355,6 +465,14 @@
                 padding: 8px 11px;
                 font-size: 12px;
             }
+
+            
+
+            
+
+            
+
+            
 
         }
     </style>
@@ -388,7 +506,19 @@
                     <span class="choose-label">Jogar como Poseidon</span>
                 </button>
             </div>
-            <p class="controls-note">No jogo: ← → ou A / D para correr; ↑, W ou espaço para saltar. Pise nos inimigos por cima para derrotá-los!</p>
+            <div class="phase-two-tests" aria-label="Testar diretamente a fase 2">
+                <button id="phase-two-button" class="primary-button phase-two-button" type="button"
+                    data-test-phase="zeus">
+                    Testar Fase 2 · Zeus e Cronos
+                </button>
+                <button class="primary-button phase-two-button" type="button" data-test-phase="hades">
+                    Testar Fase 2 · Hades e Cérbero
+                </button>
+                <button class="primary-button phase-two-button" type="button" data-test-phase="poseidon">
+                    Testar Fase 2 · Poseidon e Kraken
+                </button>
+            </div>
+            <p class="controls-note">← → / A D: mover · ↑ / W / espaço: saltar · Na batalha: Z ataque · X poder divino · C esquiva</p>
         </div>
     </main>
 
@@ -403,8 +533,23 @@
     </div>
 
     <div id="boss-hud" hidden>
-        <div class="boss-name">CRONOS · TITÃ DAS ERAS</div>
-        <div class="boss-bar"><div id="boss-health"></div></div>
+        <div class="health-panel player">
+            <div class="boss-name"><span id="boss-player-name">ZEUS</span> · <span id="player-health-value">80</span> / 80 HP</div>
+            <div class="boss-bar"><div id="player-health"></div></div>
+        </div>
+        <div class="health-panel">
+            <div class="boss-name"><span id="boss-enemy-name">CRONOS</span> · <span id="boss-health-value">360</span> / <span id="boss-health-max">360</span> HP</div>
+            <div class="boss-bar"><div id="boss-health"></div></div>
+        </div>
+        <div class="storm-meter">
+            <p class="storm-meter-label"><span id="boss-power-name">RESSONÂNCIA DA TEMPESTADE</span> · <span id="storm-charge-value">0</span>%</p>
+            <div class="boss-bar"><div id="storm-charge"></div></div>
+            <p id="boss-combat-keys" class="combat-keys">Z raio certeiro em Cronos · X tempestade carregada · C dash / refletir ondas</p>
+        </div>
+    </div>
+
+    <div id="boss-controls-banner" hidden>
+        Z · Ataque &nbsp;|&nbsp; X · Poder divino &nbsp;|&nbsp; C · Esquiva
     </div>
 
     <div id="game-over" hidden>
@@ -486,7 +631,7 @@
                 collectibleLabel: "Conchas",
                 collectibleScale: 0.3,
                 scale: 0.56
-            }
+            },
         };
 
         var WIDTH = 960;
@@ -515,12 +660,32 @@
         var sceneBackground;
         var boss;
         var bossProjectiles;
-        var bossHealth = 10;
+        var bossHealth = 360;
+        var bossMaxHealth = 360;
+        var currentBossName = "Cronos";
+        var playerHealth = 80;
+        var stormCharge = 0;
+        var bossStunnedUntil = 0;
         var bossState = "idle";
         var bossNextAttackAt = 0;
         var bossVulnerableUntil = 0;
         var bossDefeated = false;
         var restartAtPhase = 1;
+        var combatKeys;
+        var combatEffects = [];
+        var nextPlayerShotAt = 0;
+        var nextSkyLightningAt = 0;
+        var nextDashAt = 0;
+        var nextCronosAttackAt = 0;
+        var nextTimeZoneAt = 0;
+        var nextMeteorAt = 0;
+        var cronosDirection = "left";
+        var slowedUntil = 0;
+        var dashUntil = 0;
+        var dashDirection = 1;
+        var phaseTransitioning = false;
+        var mythBossStarted = false;
+        var nextMythBossAttackAt = 0;
 
         var LEVELS = [
             {
@@ -616,6 +781,7 @@
             height: HEIGHT,
             backgroundColor: "#11152a",
             render: {
+                clearBeforeRender: true,
                 pixelArt: true,
                 antialias: false
             },
@@ -645,8 +811,8 @@
             this.load.image("platform-hades", "assets/platform-hades.png");
             this.load.image("platform-poseidon", "assets/platform-poseidon.png");
             this.load.image("war-background", "assets/cenario-guerrazeus.jpg");
-            this.load.image("war-platform", "assets/plaforma-guerra.jpg");
-            this.load.image("cronos", "assets/cronos.jpg");
+            this.load.image("war-platform-source", "assets/plataforma-guerra.png");
+            this.load.spritesheet("cronos-source", "assets/cronos.png", { frameWidth: 176, frameHeight: 672 });
 
             this.load.image("bolt", "assets/star.png");
             this.load.image("coin-hades", "assets/coin-hades.png");
@@ -662,9 +828,16 @@
         }
 
         function create() {
+            phaseTransitioning = false;
+            createCronosTexture(this);
+            createWarPlatformTexture(this);
+            createPoseidonBackgroundTexture(this);
+            createMythBossTextures(this);
             var god = GODS[selectedGod];
             score = 0;
             phase = restartAtPhase;
+            mythBossStarted = false;
+            bossDefeated = false;
             lives = 3;
             facingDirection = "right";
             gameOver = false;
@@ -690,18 +863,25 @@
             enemies = this.physics.add.group();
             bossProjectiles = this.physics.add.group();
 
-            player = this.physics.add.sprite(80, 530, god.rightTexture, 0).setScale(god.scale);
+            player = this.physics.add.sprite(
+                80,
+                530,
+                god.rightTexture,
+                0
+            ).setScale(god.scale);
             player.setBounce(0.06);
             player.setCollideWorldBounds(true);
+            player.setDepth(10);
+            player.setVisible(true);
             player.body.setSize(68, 110);
             player.body.setOffset(26, 36);
-
             addWalkAnimation(this, selectedGod, god.leftTexture, "left");
             addWalkAnimation(this, selectedGod, god.rightTexture, "right");
 
             cursors = this.input.keyboard.createCursorKeys();
             wasd = this.input.keyboard.addKeys("W,A,S,D");
             spaceKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
+            combatKeys = this.input.keyboard.addKeys("Z,X,C");
 
             this.physics.add.collider(player, platforms);
             this.physics.add.overlap(player, enemies, handleEnemyCollision, null, this);
@@ -718,11 +898,87 @@
             }
         }
 
+        function createMythBossTextures(scene) {
+            if (!scene.textures.exists("cerberus")) {
+                var dog = scene.add.graphics();
+                dog.fillStyle(0x37182b, 1);
+                dog.fillEllipse(102, 119, 142, 76);
+                dog.fillStyle(0x641f37, 1);
+                dog.fillEllipse(70, 75, 58, 65);
+                dog.fillEllipse(104, 61, 58, 68);
+                dog.fillEllipse(138, 75, 58, 65);
+                dog.fillStyle(0x351329, 1);
+                dog.fillTriangle(49, 66, 55, 37, 68, 61);
+                dog.fillTriangle(73, 58, 79, 29, 91, 56);
+                dog.fillTriangle(91, 49, 98, 21, 108, 48);
+                dog.fillTriangle(113, 56, 125, 29, 131, 58);
+                dog.fillTriangle(137, 61, 151, 37, 157, 66);
+                dog.fillTriangle(158, 66, 174, 48, 169, 78);
+                dog.fillStyle(0xb34749, 1);
+                dog.fillEllipse(70, 87, 34, 24);
+                dog.fillEllipse(104, 76, 34, 24);
+                dog.fillEllipse(138, 87, 34, 24);
+                dog.fillStyle(0xffdf83, 1);
+                dog.fillCircle(65, 69, 5);
+                dog.fillCircle(77, 69, 5);
+                dog.fillCircle(99, 61, 5);
+                dog.fillCircle(111, 61, 5);
+                dog.fillCircle(133, 69, 5);
+                dog.fillCircle(145, 69, 5);
+                dog.fillStyle(0x130c18, 1);
+                dog.fillCircle(71, 91, 5);
+                dog.fillCircle(105, 80, 5);
+                dog.fillCircle(139, 91, 5);
+                dog.fillStyle(0xe65342, 1);
+                dog.fillRect(77, 112, 52, 13);
+                dog.fillStyle(0xffb34f, 1);
+                dog.fillCircle(102, 118, 7);
+                dog.generateTexture("cerberus", 204, 160);
+                dog.destroy();
+            }
+
+            if (!scene.textures.exists("kraken")) {
+                var kraken = scene.add.graphics();
+                kraken.lineStyle(18, 0x174c60, 1);
+                for (var tentacle = 0; tentacle < 6; tentacle += 1) {
+                    var startX = 100 + (tentacle - 2.5) * 13;
+                    var side = tentacle < 3 ? -1 : 1;
+                    var reach = 58 + tentacle % 3 * 13;
+                    kraken.beginPath();
+                    kraken.moveTo(startX, 103);
+                    kraken.lineTo(startX + side * 12, 129);
+                    kraken.lineTo(startX + side * reach, 139);
+                    kraken.lineTo(startX + side * (reach + 20), 119);
+                    kraken.strokePath();
+                }
+                kraken.fillStyle(0x176579, 1);
+                kraken.fillEllipse(102, 78, 105, 98);
+                kraken.fillStyle(0x39a3a0, 1);
+                kraken.fillEllipse(102, 103, 70, 50);
+                kraken.fillStyle(0xf4f3d0, 1);
+                kraken.fillCircle(82, 72, 12);
+                kraken.fillCircle(122, 72, 12);
+                kraken.fillStyle(0x102c43, 1);
+                kraken.fillCircle(84, 74, 5);
+                kraken.fillCircle(120, 74, 5);
+                kraken.lineStyle(5, 0x9be8d5, 1);
+                for (var sucker = 0; sucker < 5; sucker += 1) {
+                    kraken.strokeCircle(62 + sucker * 19, 135 - sucker % 2 * 8, 4);
+                }
+                kraken.generateTexture("kraken", 204, 160);
+                kraken.destroy();
+            }
+        }
+
         function buildLevel(scene) {
             var god = GODS[selectedGod];
 
             if (selectedGod === "zeus" && phase === 2) {
                 buildZeusPhaseTwo(scene);
+                return;
+            }
+            if (phase === 2 && (selectedGod === "hades" || selectedGod === "poseidon")) {
+                startMythBossPhaseTwo(scene);
                 return;
             }
 
@@ -765,7 +1021,7 @@
             var bombPositions = level.bombs || level.enemies || [];
             bombPositions.forEach(function (position, index) {
                 var enemy = enemies.create(position[0], position[1], god.obstacleKey);
-                var speed = Math.min(340, god.obstacleSpeed + phase * 12);
+                var speed = Math.min(380, god.obstacleSpeed + phase * 12);
                 enemy.setTint(god.obstacleTint);
                 enemy.setScale(god.obstacleScale);
                 enemy.setBounce(0);
@@ -780,6 +1036,100 @@
             createPortal(scene);
         }
 
+        function startMythBossPhaseTwo(scene) {
+            if (mythBossStarted) {
+                return;
+            }
+
+            mythBossStarted = true;
+            phaseTransitioning = true;
+            bossDefeated = false;
+            currentBossName = selectedGod === "hades" ? "Cérbero" : "Kraken";
+            bossMaxHealth = 300;
+            bossHealth = bossMaxHealth;
+            playerHealth = 80;
+            stormCharge = 0;
+            bossState = "idle";
+            bossStunnedUntil = 0;
+            nextPlayerShotAt = scene.time.now;
+            nextSkyLightningAt = scene.time.now;
+            nextDashAt = 0;
+            nextMythBossAttackAt = scene.time.now + 1500;
+            dashUntil = 0;
+
+            enemies.getChildren().forEach(function (enemy) {
+                scene.tweens.killTweensOf(enemy);
+            });
+            enemies.clear(true, true);
+            bolts.clear(true, true);
+            bossProjectiles.clear(true, true);
+            clearCombatEffects();
+            if (boss) {
+                scene.tweens.killTweensOf(boss);
+                boss.destroy();
+                boss = null;
+            }
+            levelDecorations.forEach(function (decoration) {
+                scene.tweens.killTweensOf(decoration);
+                decoration.destroy();
+            });
+            levelDecorations = [];
+            platforms.clear(true, true);
+
+            scene.physics.world.setBounds(0, 0, WIDTH, HEIGHT);
+            scene.cameras.main.stopFollow();
+            scene.cameras.main.setBounds(0, 0, WIDTH, HEIGHT);
+            scene.cameras.main.setScroll(0, 0);
+            sceneBackground.setTexture(GODS[selectedGod].background);
+            sceneBackground.setDisplaySize(WIDTH, HEIGHT);
+            sceneBackground.setScrollFactor(0);
+
+            addPlatform(scene, WIDTH / 2, 620, WIDTH, 72, GODS[selectedGod].platform);
+            player.setPosition(135, 520);
+            player.setVelocity(0, 0);
+            player.setCollideWorldBounds(true);
+
+            boss = scene.physics.add.sprite(760, 500, selectedGod === "hades" ? "cerberus" : "kraken");
+            boss.setScale(1.05);
+            boss.body.setSize(160, 108);
+            boss.body.setOffset(22, 30);
+            boss.setBounce(0);
+            boss.setCollideWorldBounds(true);
+            boss.setDepth(4);
+            boss.setData("patrolLeft", 610);
+            boss.setData("patrolRight", 835);
+
+            scene.physics.add.collider(player, platforms);
+            scene.physics.add.collider(boss, platforms);
+            scene.physics.add.overlap(player, boss, handleBossCollision, null, scene);
+            document.getElementById("boss-player-name").textContent = GODS[selectedGod].name.toUpperCase();
+            document.getElementById("boss-enemy-name").textContent = currentBossName.toUpperCase();
+            document.getElementById("boss-power-name").textContent = selectedGod === "hades"
+                ? "CHAMAS DO SUBMUNDO"
+                : "PODER DAS MARÉS";
+            document.getElementById("boss-combat-keys").textContent = selectedGod === "hades"
+                ? "Z chama sombria · X erupção infernal carregada · C esquiva"
+                : "Z tridente de água · X tsunami carregado · C esquiva";
+            document.getElementById("player-health").style.width = "100%";
+            document.getElementById("player-health-value").textContent = "80";
+            document.getElementById("boss-health").style.width = "100%";
+            document.getElementById("boss-health-value").textContent = String(bossMaxHealth);
+            document.getElementById("boss-health-max").textContent = String(bossMaxHealth);
+            document.getElementById("storm-charge").style.width = "0%";
+            document.getElementById("storm-charge-value").textContent = "0";
+            document.getElementById("boss-hud").hidden = false;
+            document.getElementById("boss-controls-banner").textContent = selectedGod === "hades"
+                ? "Z · Chama sombria | X · Erupção infernal | C · Esquiva"
+                : "Z · Tridente de água | X · Tsunami | C · Esquiva";
+            document.getElementById("boss-controls-banner").hidden = false;
+            scene.time.delayedCall(5000, function () {
+                document.getElementById("boss-controls-banner").hidden = true;
+            });
+            scene.cameras.main.flash(250, selectedGod === "hades" ? 65 : 50, 25, 100);
+            showPhaseEffect(scene);
+            phaseTransitioning = false;
+        }
+
         function buildZeusPhaseTwo(scene) {
             platforms.clear(true, true);
             bolts.clear(true, true);
@@ -788,6 +1138,7 @@
             });
             enemies.clear(true, true);
             bossProjectiles.clear(true, true);
+            clearCombatEffects();
 
             if (boss) {
                 scene.tweens.killTweensOf(boss);
@@ -801,69 +1152,94 @@
             });
             levelDecorations = [];
 
-            scene.cameras.main.setBounds(0, 0, LEVEL_WIDTH, HEIGHT);
-            scene.cameras.main.startFollow(player, true, 0.12, 0.08);
-            player.setPosition(80, 530);
+            scene.physics.world.setBounds(0, 0, WIDTH, HEIGHT);
+            player.setCollideWorldBounds(true);
+            scene.cameras.main.stopFollow();
+            scene.cameras.main.setBounds(0, 0, WIDTH, HEIGHT);
+            scene.cameras.main.setScroll(0, 0);
+            player.setPosition(145, 520);
             player.setVelocity(0, 0);
 
             sceneBackground.setTexture("war-background");
             sceneBackground.setDisplaySize(WIDTH, HEIGHT);
             sceneBackground.setScrollFactor(0);
 
-            addPlatform(scene, 450, 620, 900, 72, "war-platform");
-            addPlatform(scene, 1350, 620, 900, 72, "war-platform");
-            addPlatform(scene, 2250, 620, 900, 72, "war-platform");
+            addPlatform(scene, WIDTH / 2, 620, WIDTH, 72, "war-platform");
 
             [
-                [350, 500, 210], [650, 390, 180], [980, 510, 210],
-                [1250, 370, 190], [1500, 500, 210], [1720, 350, 180],
-                [2010, 470, 210], [2200, 330, 190], [2480, 470, 210]
+                [270, 470, 180], [500, 385, 190], [760, 470, 180]
             ].forEach(function (position) {
-                addPlatform(scene, position[0], position[1], position[2], 48, "war-platform");
+                addPlatform(scene, position[0], position[1], position[2], 40, "war-platform");
             });
 
-            [
-                [280, 540], [430, 470], [610, 350], [790, 540],
-                [960, 470], [1120, 330], [1320, 540], [1510, 460],
-                [1690, 300], [1880, 540], [2070, 430]
-            ].forEach(function (position, index) {
-                var enemy = enemies.create(position[0], position[1], "hazard");
-                enemy.setScale(0.44);
-                enemy.setTint(0xff8b55);
-                enemy.setBounce(0);
-                enemy.body.allowGravity = false;
-                enemy.setCollideWorldBounds(true);
-                enemy.setVelocityX(index % 2 === 0 ? 150 : -150);
-                enemy.setData("patrolLeft", position[0] - 70);
-                enemy.setData("patrolRight", position[0] + 70);
-                animateObstacle(scene, enemy, "ember", index);
-            });
-
-            [
-                [210, 470], [570, 310], [930, 430], [1240, 290],
-                [1480, 420], [1740, 270], [2010, 390]
-            ].forEach(function (position) {
-                var coin = bolts.create(position[0], position[1], "bolt");
-                coin.setScale(0.7);
-                coin.body.allowGravity = false;
-                coin.setBounce(0);
-            });
-
-            bossHealth = 10;
+            bossMaxHealth = 360;
+            bossHealth = bossMaxHealth;
+            playerHealth = 80;
+            stormCharge = 0;
             bossState = "idle";
             bossDefeated = false;
             bossVulnerableUntil = 0;
-            bossNextAttackAt = scene.time.now + 2800;
+            bossStunnedUntil = 0;
+            nextPlayerShotAt = 0;
+            nextSkyLightningAt = 0;
+            nextDashAt = 0;
+            nextCronosAttackAt = scene.time.now + 1250;
+            nextTimeZoneAt = scene.time.now + 4800;
+            nextMeteorAt = scene.time.now + 1900;
+            slowedUntil = 0;
+            dashUntil = 0;
+            bossNextAttackAt = nextCronosAttackAt;
+            document.getElementById("player-health").style.width = "80%";
+            document.getElementById("player-health-value").textContent = "80";
             document.getElementById("boss-health").style.width = "100%";
-            document.getElementById("boss-hud").hidden = true;
+            document.getElementById("boss-health-value").textContent = String(bossMaxHealth);
+            document.getElementById("boss-health-max").textContent = String(bossMaxHealth);
+            document.getElementById("boss-controls-banner").hidden = false;
+            scene.time.delayedCall(5200, function () {
+                document.getElementById("boss-controls-banner").hidden = true;
+            });
+            document.getElementById("storm-charge").style.width = "0%";
+            document.getElementById("storm-charge-value").textContent = "0";
+            document.getElementById("boss-player-name").textContent = "ZEUS";
+            document.getElementById("boss-enemy-name").textContent = "CRONOS";
+            document.getElementById("boss-power-name").textContent = "RESSONÂNCIA DA TEMPESTADE";
+            document.getElementById("boss-combat-keys").textContent =
+                "Z raio certeiro em Cronos · X tempestade carregada · C dash / refletir ondas";
+            document.getElementById("boss-controls-banner").textContent =
+                "Z · Raio certeiro &nbsp;|&nbsp; X · Tempestade &nbsp;|&nbsp; C · Dash e defesa contra ondas";
+            document.getElementById("boss-hud").hidden = false;
 
-            boss = scene.physics.add.sprite(2420, 470, "cronos");
-            boss.setDisplaySize(220, 280);
-            boss.body.setSize(150, 220);
-            boss.body.setOffset(35, 30);
+            boss = scene.physics.add.sprite(805, 500, "cronos", "4");
+            boss.setScale(0.78);
+            boss.body.setSize(120, 224);
+            boss.body.setOffset(28, 35);
             boss.setBounce(0);
             boss.setCollideWorldBounds(true);
             boss.setDepth(4);
+            boss.setData("lastMeleeAt", 0);
+            cronosDirection = "left";
+            if (!createdAnimations["cronos-walk-left"]) {
+                scene.anims.create({
+                    key: "cronos-walk-left",
+                    frames: [5, 6, 7, 8].map(function (frame) {
+                        return { key: "cronos", frame: String(frame) };
+                    }),
+                    frameRate: 7,
+                    repeat: -1
+                });
+                createdAnimations["cronos-walk-left"] = true;
+            }
+            if (!createdAnimations["cronos-walk-right"]) {
+                scene.anims.create({
+                    key: "cronos-walk-right",
+                    frames: [0, 1, 2, 3].map(function (frame) {
+                        return { key: "cronos", frame: String(frame) };
+                    }),
+                    frameRate: 7,
+                    repeat: -1
+                });
+                createdAnimations["cronos-walk-right"] = true;
+            }
 
             scene.physics.add.collider(boss, platforms);
             scene.physics.add.overlap(player, boss, handleBossCollision, null, scene);
@@ -911,6 +1287,17 @@
                     portal.lineTo(x + 38, y + waveIndex * 24);
                     portal.strokePath();
                 }
+                for (var sunRay = 0; sunRay < 12; sunRay += 1) {
+                    var sunAngle = sunRay * Math.PI / 6;
+                    portal.lineBetween(
+                        x + Math.cos(sunAngle) * 55,
+                        y + Math.sin(sunAngle) * 95,
+                        x + Math.cos(sunAngle) * 72,
+                        y + Math.sin(sunAngle) * 118
+                    );
+                }
+                portal.fillStyle(0xfff1a8, 0.85);
+                portal.fillEllipse(x, y, 42, 116);
             } else {
                 portal.fillStyle(0x240d32, 0.78);
                 portal.fillEllipse(x, y, 96, 188);
@@ -982,6 +1369,136 @@
                 .refreshBody();
         }
 
+        function createCronosTexture(scene) {
+            if (scene.textures.exists("cronos")) {
+                return;
+            }
+
+            var source = scene.textures.get("cronos-source").getSourceImage();
+            var frameWidth = 220;
+            var frameHeight = 300;
+            var sheet = scene.textures.createCanvas("cronos", frameWidth * 9, frameHeight);
+            var context = sheet.getContext();
+            // Tight bounds avoid adjacent poses; the atlas stays below WebGL's 2048px minimum.
+            var frameBounds = [
+                [21, 214, 211, 222], [236, 214, 123, 222], [377, 213, 124, 223],
+                [508, 214, 208, 222], [722, 212, 227, 224], [959, 214, 119, 222],
+                [1093, 213, 123, 223], [1236, 212, 148, 224], [1384, 213, 191, 223]
+            ];
+
+            for (var frameIndex = 0; frameIndex < 9; frameIndex += 1) {
+                var bounds = frameBounds[frameIndex];
+                var scale = Math.min(1, frameWidth / bounds[2]);
+                var destinationWidth = bounds[2] * scale;
+                var destinationHeight = bounds[3] * scale;
+                var destinationX = frameIndex * frameWidth + (frameWidth - destinationWidth) / 2;
+                var destinationY = frameHeight - 44 - destinationHeight;
+                context.drawImage(source, bounds[0], bounds[1], bounds[2], bounds[3],
+                    destinationX, destinationY, destinationWidth, destinationHeight);
+            }
+
+            var pixels = context.getImageData(0, 0, frameWidth * 9, frameHeight);
+            for (var pixelIndex = 0; pixelIndex < pixels.data.length; pixelIndex += 4) {
+                if (pixels.data[pixelIndex] > 232 && pixels.data[pixelIndex + 1] > 232
+                    && pixels.data[pixelIndex + 2] > 232) {
+                    pixels.data[pixelIndex + 3] = 0;
+                }
+            }
+            context.putImageData(pixels, 0, 0);
+
+            for (var frame = 0; frame < 9; frame += 1) {
+                sheet.add(String(frame), 0, frame * frameWidth, 0, frameWidth, frameHeight);
+            }
+            sheet.refresh();
+        }
+
+        function createWarPlatformTexture(scene) {
+            if (scene.textures.exists("war-platform")) {
+                return;
+            }
+
+            var source = scene.textures.get("war-platform-source").getSourceImage();
+            var texture = scene.textures.createCanvas("war-platform", 840, 128);
+            texture.getContext().drawImage(source, 270, 68, 840, 128, 0, 0, 840, 128);
+            texture.refresh();
+        }
+
+        function createPoseidonBackgroundTexture(scene) {
+            if (scene.textures.exists("sky-poseidon")) {
+                return;
+            }
+
+            var texture = scene.textures.createCanvas("sky-poseidon", WIDTH, HEIGHT);
+            var context = texture.getContext();
+            var ocean = context.createLinearGradient(0, 0, 0, HEIGHT);
+            ocean.addColorStop(0, "#08738b");
+            ocean.addColorStop(0.42, "#07516f");
+            ocean.addColorStop(1, "#071d43");
+            context.fillStyle = ocean;
+            context.fillRect(0, 0, WIDTH, HEIGHT);
+
+            var light = context.createRadialGradient(WIDTH * 0.53, 20, 10, WIDTH * 0.53, 250, 570);
+            light.addColorStop(0, "rgba(90, 246, 255, 0.34)");
+            light.addColorStop(1, "rgba(20, 119, 177, 0)");
+            context.fillStyle = light;
+            context.fillRect(0, 0, WIDTH, HEIGHT);
+
+            for (var ray = 0; ray < 7; ray += 1) {
+                var startX = 85 + ray * 145;
+                context.beginPath();
+                context.moveTo(startX, 0);
+                context.lineTo(startX + 24, 0);
+                context.lineTo(startX + (ray - 3) * 70 + 115, HEIGHT);
+                context.lineTo(startX + (ray - 3) * 70 + 65, HEIGHT);
+                context.closePath();
+                context.fillStyle = "rgba(114, 239, 255, " + (0.025 + (ray % 3) * 0.012) + ")";
+                context.fill();
+            }
+
+            for (var bubble = 0; bubble < 42; bubble += 1) {
+                var x = (bubble * 197 + 83) % WIDTH;
+                var y = (bubble * 113 + 57) % HEIGHT;
+                var radius = 1 + (bubble % 4);
+                context.beginPath();
+                context.arc(x, y, radius, 0, Math.PI * 2);
+                context.fillStyle = "rgba(190, 250, 255, " + (0.12 + (bubble % 3) * 0.06) + ")";
+                context.fill();
+            }
+
+            for (var wave = 0; wave < 3; wave += 1) {
+                context.beginPath();
+                context.moveTo(0, 420 + wave * 65);
+                for (var point = 0; point <= WIDTH; point += 32) {
+                    var waveY = 420 + wave * 65 + Math.sin(point / 105 + wave * 1.8) * 12;
+                    context.lineTo(point, waveY);
+                }
+                context.strokeStyle = "rgba(94, 226, 238, " + (0.16 - wave * 0.035) + ")";
+                context.lineWidth = 3;
+                context.stroke();
+            }
+
+            texture.refresh();
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+        function clearCombatEffects() {
+            combatEffects.forEach(function (effect) {
+                effect.graphics.destroy();
+            });
+            combatEffects = [];
+        }
+
         function addWalkAnimation(scene, godKey, textureKey, direction) {
             var animationKey = godKey + "-walk-" + direction;
             if (createdAnimations[animationKey]) {
@@ -1002,7 +1519,7 @@
             createdAnimations[animationKey] = true;
         }
 
-        function update() {
+        function update(time, delta) {
             if (gameOver || !player || !player.active) {
                 return;
             }
@@ -1036,6 +1553,15 @@
                 player.setVelocityY(-560);
             }
 
+            if (selectedGod === "zeus" && phase === 2) {
+                updateZeusPhaseTwo.call(this, delta);
+                return;
+            }
+            if (phase === 2 && mythBossStarted) {
+                updateMythBossPhaseTwo.call(this, delta);
+                return;
+            }
+
             enemies.children.iterate(function (enemy) {
                 if (!enemy || !enemy.active) {
                     return;
@@ -1049,186 +1575,640 @@
                 }
             });
 
-            if (selectedGod === "zeus" && phase === 2) {
-                updateZeusPhaseTwo.call(this);
-            }
-
             if (player.y > HEIGHT + 100) {
                 loseLife.call(this);
             } else if (selectedGod === "zeus" && phase === 2) {
                 if (boss && boss.active && player.x > 1900) {
                     this.cameras.main.setBounds(1900, 0, LEVEL_WIDTH - 1900, HEIGHT);
                 }
-            } else if (player.x >= LEVEL_WIDTH - 100) {
-                advancePhase.call(this);
+            } else if (!phaseTransitioning
+                && Math.abs(player.x - (LEVEL_WIDTH - 78)) <= 48
+                && Math.abs(player.y - 492) <= 100) {
+                if (phase === 2 && (selectedGod === "hades" || selectedGod === "poseidon")) {
+                    startMythBossPhaseTwo(this);
+                } else {
+                    advancePhase.call(this);
+                }
             }
         }
 
-        function updateZeusPhaseTwo() {
+        function updateMythBossPhaseTwo(delta) {
             if (!boss || !boss.active || bossDefeated) {
                 return;
             }
 
-            if (player.x >= 1850) {
-                document.getElementById("boss-hud").hidden = false;
+            var now = this.time.now;
+            var distance = Math.abs(player.x - boss.x);
+            var directionToPlayer = player.x < boss.x ? -1 : 1;
+            var playerAttackDirection = facingDirection === "left" ? -1 : 1;
+
+            if (Phaser.Input.Keyboard.JustDown(combatKeys.Z) && now >= nextPlayerShotAt) {
+                createCombatEffect(this, "mythic-shot", {
+                    x: player.x + playerAttackDirection * 34,
+                    y: player.y - 28,
+                    vx: playerAttackDirection * 620,
+                    direction: playerAttackDirection,
+                    damage: 40,
+                    remaining: 2000
+                });
+                nextPlayerShotAt = now + 480;
+            }
+            if (Phaser.Input.Keyboard.JustDown(combatKeys.X) && now >= nextSkyLightningAt) {
+                var empowered = stormCharge >= 100;
+                var damage = empowered ? 240 : 120;
+                if (empowered) {
+                    addStormCharge(-100);
+                    bossState = "stunned";
+                    bossStunnedUntil = now + 900;
+                }
+                createCombatEffect(this, "divine-burst", {
+                    x: boss.x,
+                    y: boss.y,
+                    power: empowered ? 1.6 : 1,
+                    remaining: 520
+                });
+                damageBoss.call(this, damage, empowered);
+                nextSkyLightningAt = now + 2000;
+            }
+            if (Phaser.Input.Keyboard.JustDown(combatKeys.C) && now >= nextDashAt) {
+                dashDirection = facingDirection === "left" ? -1 : 1;
+                dashUntil = now + 190;
+                player.setVelocityX(dashDirection * 620);
+                player.setVelocityY(Math.min(player.body.velocity.y, 0));
+                invulnerableUntil = now + 320;
+                nextDashAt = now + 1450;
+                createCombatEffect(this, "dash", {
+                    x: player.x,
+                    y: player.y,
+                    remaining: 220
+                });
+            }
+            if (now < dashUntil) {
+                player.setVelocityX(dashDirection * 620);
             }
 
-            if (player.x < 1850) {
+            updateCombatEffects.call(this, delta);
+            if (gameOver || bossDefeated) {
+                return;
+            }
+
+            if (bossState === "stunned") {
                 boss.setVelocityX(0);
-                return;
-            }
-
-            if (bossState === "idle" || bossState === "vulnerable") {
-                var directionToPlayer = player.x < boss.x ? -1 : 1;
-                var distance = Math.abs(player.x - boss.x);
-                if (bossState === "idle" && distance > 260) {
-                    boss.setVelocityX(directionToPlayer * 95);
-                } else if (bossState === "idle") {
-                    boss.setVelocityX(0);
-                }
-
-                if (bossState === "vulnerable" && this.time.now >= bossVulnerableUntil) {
+                if (now >= bossStunnedUntil) {
                     bossState = "idle";
-                    boss.clearTint();
                 }
-            }
-
-            if (this.time.now < bossNextAttackAt || player.x < 1850) {
-                return;
-            }
-
-            var attack = Phaser.Math.Between(0, 2);
-            bossState = "attacking";
-            boss.setVelocityX(0);
-
-            if (attack === 0) {
-                fireCronosProjectiles.call(this);
-            } else if (attack === 1) {
-                startCronosCharge.call(this);
+            } else if (distance > 138) {
+                boss.setVelocityX(directionToPlayer * 105);
+                boss.setFlipX(directionToPlayer > 0);
             } else {
-                startCronosSlam.call(this);
-            }
-
-            bossNextAttackAt = this.time.now + 2300;
-        }
-
-        function showBossWarning(scene, text, x, y) {
-            var warning = scene.add.text(x, y, text, {
-                fontFamily: "Georgia, serif",
-                fontSize: "18px",
-                fontStyle: "bold",
-                color: "#fff1bd",
-                backgroundColor: "#751f32",
-                padding: { x: 12, y: 6 }
-            }).setOrigin(0.5).setDepth(30).setScrollFactor(0);
-
-            scene.tweens.add({
-                targets: warning,
-                alpha: { from: 0.3, to: 1 },
-                duration: 180,
-                yoyo: true,
-                repeat: 2,
-                onComplete: function () {
-                    warning.destroy();
-                }
-            });
-        }
-
-        function fireCronosProjectiles() {
-            showBossWarning(this, "CRONOS: RAJADA", 270, 110);
-            var direction = player.x < boss.x ? -1 : 1;
-
-            [-150, 0, 150].forEach(function (verticalOffset) {
-                var projectile = bossProjectiles.create(boss.x - direction * 30, boss.y + 20, "hazard");
-                projectile.setScale(0.42);
-                projectile.setTint(0xff5b45);
-                projectile.setBounce(0);
-                projectile.body.allowGravity = false;
-                projectile.setVelocity(direction * 320, verticalOffset);
-                projectile.setAngularVelocity(240);
-            });
-
-            this.time.delayedCall(700, function () {
-                if (boss && boss.active && !bossDefeated) {
-                    bossState = "vulnerable";
-                    bossVulnerableUntil = this.time.now + 1800;
-                    boss.setTint(0xffc66b);
-                }
-            }, [], this);
-        }
-
-        function startCronosCharge() {
-            showBossWarning(this, "CRONOS: INVESTIDA", 270, 110);
-            var direction = player.x < boss.x ? -1 : 1;
-            boss.setVelocityX(direction * 390);
-            bossState = "attacking";
-
-            this.time.delayedCall(900, function () {
                 boss.setVelocityX(0);
-                bossState = "vulnerable";
-                bossVulnerableUntil = this.time.now + 1800;
-                boss.setTint(0xffc66b);
-            }, [], this);
+            }
+
+            if (now >= nextMythBossAttackAt) {
+                var attackY = Phaser.Math.Clamp(player.y - 24, 430, 560);
+                createCombatEffect(this, "monster-wave", {
+                    x: boss.x + directionToPlayer * 82,
+                    y: attackY,
+                    vx: directionToPlayer * 300,
+                    direction: directionToPlayer,
+                    damage: 16,
+                    remaining: 2200
+                });
+                nextMythBossAttackAt = now + (bossHealth < 120 ? 2200 : 3000);
+            }
         }
 
-        function startCronosSlam() {
-            showBossWarning(this, "CRONOS: PISA", 270, 110);
-            boss.setVelocityY(-460);
-            bossState = "attacking";
-
-            this.time.delayedCall(900, function () {
-                if (boss && boss.active) {
-                    boss.setVelocityY(520);
-                }
-            }, [], this);
-
-            this.time.delayedCall(1450, function () {
-                if (boss && boss.active) {
-                    bossState = "vulnerable";
-                    bossVulnerableUntil = this.time.now + 1800;
-                    boss.setTint(0xffc66b);
-                }
-            }, [], this);
-        }
-
-        function handleBossCollision(playerSprite, crono) {
-            if (gameOver || bossDefeated || this.time.now < invulnerableUntil) {
+        function updateZeusPhaseTwo(delta) {
+            if (!boss || !boss.active || bossDefeated) {
                 return;
             }
 
-            var landedOnTop = playerSprite.body.velocity.y > 0
-                && playerSprite.body.prev.y + playerSprite.body.height <= crono.body.top + 45;
+            var now = this.time.now;
+            var distance = Math.abs(player.x - boss.x);
+            var directionToPlayer = player.x < boss.x ? -1 : 1;
+            var inSlowZone = isPlayerInsideTimeZone();
 
-            if (landedOnTop && bossState === "vulnerable") {
-                bossHealth -= 1;
-                document.getElementById("boss-health").style.width =
-                    Math.max(0, bossHealth * 10) + "%";
-                playerSprite.setVelocityY(-390);
-                invulnerableUntil = this.time.now + 500;
+            if (Phaser.Input.Keyboard.JustDown(combatKeys.Z) && now >= nextPlayerShotAt) {
+                firePlayerLightning.call(this);
+                nextPlayerShotAt = now + 420;
+            }
+            if (Phaser.Input.Keyboard.JustDown(combatKeys.X) && now >= nextSkyLightningAt) {
+                summonStormLightning.call(this);
+                nextSkyLightningAt = now + 2600;
+            }
+            if (Phaser.Input.Keyboard.JustDown(combatKeys.C) && now >= nextDashAt) {
+                dashDirection = facingDirection === "left" ? -1 : 1;
+                dashUntil = now + 190;
+                player.setVelocityX(dashDirection * 620);
+                player.setVelocityY(Math.min(player.body.velocity.y, 0));
+                invulnerableUntil = now + 320;
+                nextDashAt = now + 1450;
+                createCombatEffect(this, "dash", {
+                    x: player.x,
+                    y: player.y,
+                    remaining: 220
+                });
+            }
 
-                if (bossHealth <= 0) {
-                    defeatCronos.call(this);
+            if (now < dashUntil) {
+                player.setVelocityX(dashDirection * 620);
+            }
+
+            updateCombatEffects.call(this, delta);
+            if (gameOver || bossDefeated) {
+                return;
+            }
+
+            if (bossState === "idle") {
+                if (distance > 112) {
+                    boss.setVelocityX(directionToPlayer * (bossHealth <= 150 ? 150 : 112));
+                    cronosDirection = directionToPlayer < 0 ? "left" : "right";
+                    boss.anims.play("cronos-walk-" + cronosDirection, true);
                 } else {
-                    bossState = "idle";
-                    boss.clearTint();
-                    bossNextAttackAt = this.time.now + 1900;
-                    boss.setTint(0xffffff);
+                    boss.setVelocityX(0);
+                    boss.anims.stop();
+                    boss.setFrame("4");
                 }
-                return;
+
+                if (now >= nextCronosAttackAt) {
+                    boss.setVelocityX(0);
+                    if (distance <= 150) {
+                        startCronosMelee.call(this, directionToPlayer);
+                            nextCronosAttackAt = now + 1050;
+                    } else {
+                        startCronosWave.call(this, directionToPlayer);
+                        nextCronosAttackAt = now + 2300;
+                    }
+                }
             }
 
-            loseLife.call(this);
+            if (bossState === "stunned") {
+                boss.setVelocityX(0);
+                boss.anims.stop();
+                boss.setFrame("4");
+                if (now >= bossStunnedUntil) {
+                    bossState = "idle";
+                }
+            }
+
+            if (bossHealth <= 150 && now >= nextMeteorAt) {
+                createCombatEffect(this, "meteor-warning", {
+                    x: Phaser.Math.Clamp(player.x + Phaser.Math.Between(-120, 120), 55, WIDTH - 55),
+                    y: 560,
+                    remaining: 700
+                });
+                nextMeteorAt = now + 2300;
+            }
+
+            if (now >= nextTimeZoneAt) {
+                createCombatEffect(this, "time-zone", {
+                    x: Phaser.Math.Clamp(player.x, 100, WIDTH - 100),
+                    y: 560,
+                    remaining: 4300
+                });
+                nextTimeZoneAt = now + 5600;
+            }
+
+            if (inSlowZone && (cursors.left.isDown || cursors.right.isDown || wasd.A.isDown || wasd.D.isDown)) {
+                player.setVelocityX(Phaser.Math.Clamp(player.body.velocity.x, -118, 118));
+            }
+        }
+
+        function createCombatEffect(scene, type, values) {
+            var effect = {
+                type: type,
+                graphics: scene.add.graphics().setDepth(type === "time-zone" ? 1 : 8),
+                x: values.x,
+                y: values.y,
+                vx: values.vx || 0,
+                vy: values.vy || 0,
+                remaining: values.remaining,
+                age: 0,
+                damage: values.damage || 0,
+                direction: values.direction || 1,
+                power: values.power || 1,
+                hit: false
+            };
+            combatEffects.push(effect);
+            return effect;
+        }
+
+        function createZeusLightning(scene, targetX, targetY, remaining, power) {
+            var direction = targetX < player.x ? -1 : 1;
+            var startX = player.x + direction * 28;
+            var startY = player.y - 24;
+            var lightning = createCombatEffect(scene, "zeus-lightning", {
+                x: startX,
+                y: startY,
+                remaining: remaining,
+                power: power
+            });
+            lightning.startX = startX;
+            lightning.startY = startY;
+            lightning.targetX = targetX;
+            lightning.targetY = targetY;
+        }
+
+        function firePlayerLightning() {
+            if (!boss || !boss.active) {
+                return;
+            }
+            createZeusLightning(this, boss.x, boss.y - 24, 280, 1);
+            damageBoss.call(this, 36, false, 25);
+        }
+
+        function summonStormLightning() {
+            if (!boss || !boss.active) {
+                return;
+            }
+            var empowered = stormCharge >= 100;
+            var damage = empowered ? 108 : 48;
+            createZeusLightning(this, boss.x, boss.y - 24, 360, empowered ? 1.6 : 1.3);
+            if (empowered) {
+                addStormCharge(-100);
+                createZeusLightning(this, boss.x - 42, boss.y - 24, 330, 1);
+                createZeusLightning(this, boss.x + 42, boss.y - 24, 330, 1);
+                createCombatEffect(this, "storm-burst", {
+                    x: boss.x,
+                    y: boss.y,
+                    remaining: 520
+                });
+            }
+            damageBoss.call(this, damage, true);
+            if (empowered && !bossDefeated) {
+                bossState = "stunned";
+                bossStunnedUntil = this.time.now + 850;
+            }
+        }
+
+        function startCronosMelee(direction) {
+            var scene = this;
+            bossState = "melee";
+            boss.setVelocityX(0);
+            cronosDirection = direction < 0 ? "left" : "right";
+            boss.anims.stop();
+            boss.setFrame(cronosDirection === "left" ? "7" : "3");
+            createCombatEffect(scene, "scythe-slash", {
+                x: boss.x + direction * 62,
+                y: boss.y - 20,
+                direction: direction,
+                remaining: 430
+            });
+            scene.time.delayedCall(260, function () {
+                if (!boss || !boss.active || bossDefeated || gameOver) {
+                    return;
+                }
+                if (Math.abs(player.x - boss.x) < 155 && Math.abs(player.y - boss.y) < 125) {
+                    damagePlayer.call(scene, 28, true);
+                }
+                bossState = "idle";
+            });
+        }
+
+        function startCronosWave(direction) {
+            var scene = this;
+            bossState = "casting";
+            boss.setVelocityX(0);
+            boss.anims.stop();
+            boss.setFrame("4");
+            cronosDirection = direction < 0 ? "left" : "right";
+            scene.time.delayedCall(520, function () {
+                if (!boss || !boss.active || bossDefeated || gameOver) {
+                    return;
+                }
+                createCombatEffect(scene, "energy-wave", {
+                    x: boss.x + direction * 62,
+                    y: 555,
+                    vx: direction * 245,
+                    direction: direction,
+                    damage: 24,
+                    remaining: 1900
+                });
+                bossState = "idle";
+            });
+        }
+
+        function isPlayerInsideTimeZone() {
+            return combatEffects.some(function (effect) {
+                return effect.type === "time-zone" && effect.remaining > 0
+                    && Math.abs(effect.x - player.x) < 105;
+            });
+        }
+
+        function updateCombatEffects(delta) {
+            for (var index = combatEffects.length - 1; index >= 0; index -= 1) {
+                var effect = combatEffects[index];
+                effect.age += delta;
+                effect.remaining -= delta;
+
+                if (effect.type === "meteor-warning" && effect.remaining <= 0) {
+                    effect.type = "meteor";
+                    effect.x = effect.x;
+                    effect.y = -24;
+                    effect.vy = 470;
+                    effect.remaining = 1500;
+                }
+
+                effect.x += effect.vx * delta / 1000;
+                effect.y += effect.vy * delta / 1000;
+                if (effect.type === "zeus-lightning" && boss && boss.active) {
+                    effect.targetX = boss.x;
+                    effect.targetY = boss.y - 24;
+                }
+                drawCombatEffect(effect);
+
+                if (effect.type === "mythic-shot" && !effect.hit && boss && boss.active
+                    && Math.abs(effect.x - boss.x) < 92 && Math.abs(effect.y - boss.y) < 92) {
+                    effect.hit = true;
+                    effect.remaining = 0;
+                    damageBoss.call(this, effect.damage, false);
+                    addStormCharge(25);
+                } else if (effect.type === "monster-wave" && !effect.hit
+                    && Math.abs(effect.x - player.x) < 42 && Math.abs(effect.y - player.y) < 82) {
+                    effect.hit = true;
+                    effect.remaining = 0;
+                    damagePlayer.call(this, effect.damage, true);
+                } else if (effect.type === "player-bolt" && !effect.hit && boss && boss.active
+                    && Math.abs(effect.x - boss.x) < 62 && Math.abs(effect.y - boss.y) < 120) {
+                    effect.hit = true;
+                    effect.remaining = 0;
+                    damageBoss.call(this, effect.damage, false, 18);
+                } else if (effect.type === "energy-wave" && !effect.hit
+                    && Math.abs(effect.x - player.x) < 36 && player.y > 485) {
+                    effect.hit = true;
+                    effect.remaining = 0;
+                    if (this.time.now < dashUntil) {
+                        addStormCharge(22);
+                        createCombatEffect(this, "parry-burst", {
+                            x: player.x,
+                            y: player.y - 20,
+                            remaining: 340
+                        });
+                        damageBoss.call(this, 24, false);
+                    } else {
+                        damagePlayer.call(this, effect.damage + 4, true);
+                    }
+                } else if (effect.type === "meteor" && !effect.hit && effect.y >= 515) {
+                    effect.hit = true;
+                    if (Math.abs(effect.x - player.x) < 58 && player.y > 450) {
+                        damagePlayer.call(this, 36, true);
+                    }
+                    this.cameras.main.shake(220, 0.009);
+                    effect.remaining = 0;
+                }
+
+                if (effect.remaining <= 0 || effect.x < -80 || effect.x > WIDTH + 80
+                    || effect.y > HEIGHT + 80) {
+                    effect.graphics.destroy();
+                    combatEffects.splice(index, 1);
+                }
+            }
+        }
+
+        function drawCombatEffect(effect) {
+            var graphics = effect.graphics;
+            graphics.clear();
+
+            if (effect.type === "player-bolt") {
+                graphics.lineStyle(12, 0x287cff, 0.35);
+                graphics.beginPath();
+                graphics.moveTo(effect.x - effect.direction * 32, effect.y);
+                graphics.lineTo(effect.x, effect.y);
+                graphics.strokePath();
+                graphics.lineStyle(5, 0xb9f7ff, 1);
+                graphics.beginPath();
+                graphics.moveTo(effect.x - effect.direction * 30, effect.y);
+                graphics.lineTo(effect.x - effect.direction * 12, effect.y - 5);
+                graphics.lineTo(effect.x, effect.y);
+                graphics.lineTo(effect.x + effect.direction * 13, effect.y - 5);
+                graphics.strokePath();
+            } else if (effect.type === "zeus-lightning") {
+                var dx = effect.targetX - effect.startX;
+                var dy = effect.targetY - effect.startY;
+                var length = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+                var reach = Phaser.Math.Clamp(effect.age / 110, 0, 1);
+                var endX = effect.startX + dx * reach;
+                var endY = effect.startY + dy * reach;
+                var fade = Math.min(1, effect.remaining / 90);
+                var segments = 9;
+                var power = effect.power;
+
+                graphics.lineStyle(20 * power, 0x287cff, 0.28 * fade);
+                graphics.beginPath();
+                graphics.moveTo(effect.startX, effect.startY);
+                for (var segment = 1; segment < segments; segment += 1) {
+                    var progress = segment / segments;
+                    var flicker = Math.sin(effect.age * 0.09 + segment * 4.2) * 18 * power * reach;
+                    graphics.lineTo(
+                        effect.startX + dx * reach * progress - dy / length * flicker,
+                        effect.startY + dy * reach * progress + dx / length * flicker
+                    );
+                }
+                graphics.lineTo(endX, endY);
+                graphics.strokePath();
+
+                graphics.lineStyle(6 * power, 0xd7f8ff, fade);
+                graphics.beginPath();
+                graphics.moveTo(effect.startX, effect.startY);
+                for (var innerSegment = 1; innerSegment < segments; innerSegment += 1) {
+                    var innerProgress = innerSegment / segments;
+                    var innerFlicker = Math.sin(effect.age * 0.09 + innerSegment * 4.2) * 18 * power * reach;
+                    graphics.lineTo(
+                        effect.startX + dx * reach * innerProgress - dy / length * innerFlicker,
+                        effect.startY + dy * reach * innerProgress + dx / length * innerFlicker
+                    );
+                }
+                graphics.lineTo(endX, endY);
+                graphics.strokePath();
+                graphics.fillStyle(0xffe98a, fade);
+                graphics.fillCircle(effect.startX, effect.startY, 9 * power);
+                graphics.fillCircle(endX, endY, 12 * power);
+            } else if (effect.type === "mythic-shot") {
+                var attackColor = selectedGod === "hades" ? 0xff713b : 0x56e5ed;
+                var attackGlow = selectedGod === "hades" ? 0xa82cff : 0x2488ff;
+                graphics.lineStyle(18, attackGlow, 0.38);
+                graphics.lineBetween(effect.x - effect.direction * 16, effect.y,
+                    effect.x + effect.direction * 13, effect.y);
+                graphics.fillStyle(attackColor, 1);
+                graphics.fillCircle(effect.x, effect.y, 11);
+                graphics.fillStyle(0xfff0bf, 0.95);
+                graphics.fillCircle(effect.x, effect.y, 4);
+            } else if (effect.type === "monster-wave") {
+                var waveColor = selectedGod === "hades" ? 0xe94e4e : 0x3de0df;
+                graphics.lineStyle(15, waveColor, 0.4);
+                graphics.beginPath();
+                graphics.moveTo(effect.x - 38, effect.y + 10);
+                graphics.lineTo(effect.x - 20, effect.y - 17);
+                graphics.lineTo(effect.x, effect.y + 8);
+                graphics.lineTo(effect.x + 19, effect.y - 18);
+                graphics.lineTo(effect.x + 38, effect.y + 10);
+                graphics.strokePath();
+                graphics.lineStyle(4, 0xeaffff, 0.9);
+                graphics.strokeEllipse(effect.x, effect.y + 8, 76, 20);
+            } else if (effect.type === "divine-burst") {
+                var burstScale = 1 + (520 - effect.remaining) / 85;
+                var burstColor = selectedGod === "hades" ? 0xff784c : 0x70f5e7;
+                graphics.lineStyle(9 * effect.power, burstColor, effect.remaining / 520);
+                graphics.strokeCircle(effect.x, effect.y, 34 * burstScale);
+                graphics.lineStyle(4, 0xfff1bd, effect.remaining / 700);
+                for (var ray = 0; ray < 8; ray += 1) {
+                    var angle = ray * Math.PI / 4;
+                    graphics.lineBetween(
+                        effect.x + Math.cos(angle) * 24 * burstScale,
+                        effect.y + Math.sin(angle) * 24 * burstScale,
+                        effect.x + Math.cos(angle) * 54 * burstScale,
+                        effect.y + Math.sin(angle) * 54 * burstScale
+                    );
+                }
+            } else if (effect.type === "energy-wave") {
+                graphics.lineStyle(13, 0xc13bff, 0.35);
+                graphics.beginPath();
+                graphics.moveTo(effect.x - 34, effect.y);
+                graphics.lineTo(effect.x - 20, effect.y - 21);
+                graphics.lineTo(effect.x - 5, effect.y);
+                graphics.lineTo(effect.x + 10, effect.y - 24);
+                graphics.lineTo(effect.x + 25, effect.y);
+                graphics.lineTo(effect.x + 36, effect.y - 13);
+                graphics.strokePath();
+                graphics.lineStyle(4, 0xffc5ff, 1);
+                graphics.strokeEllipse(effect.x, effect.y + 4, 86, 23);
+            } else if (effect.type === "time-zone") {
+                graphics.fillStyle(0x7d39de, 0.14);
+                graphics.fillEllipse(effect.x, effect.y, 210, 45);
+                graphics.lineStyle(4, 0xbc8bff, 0.75);
+                graphics.strokeEllipse(effect.x, effect.y, 206, 38);
+                graphics.lineStyle(2, 0x70dfff, 0.8);
+                graphics.strokeEllipse(effect.x, effect.y, 150, 27);
+                graphics.fillStyle(0xe4c4ff, 0.6);
+                graphics.fillCircle(effect.x, effect.y - 3, 5);
+            } else if (effect.type === "meteor-warning") {
+                var pulse = 0.65 + Math.sin(effect.age / 70) * 0.25;
+                graphics.lineStyle(5, 0xff4a32, pulse);
+                graphics.strokeEllipse(effect.x, 565, 82, 22);
+                graphics.lineStyle(2, 0xffe1a0, pulse);
+                graphics.lineBetween(effect.x - 20, 565, effect.x + 20, 565);
+            } else if (effect.type === "meteor") {
+                graphics.lineStyle(16, 0xff5b22, 0.32);
+                graphics.lineBetween(effect.x - 2, effect.y - 42, effect.x, effect.y + 18);
+                graphics.fillStyle(0xff6a28, 1);
+                graphics.fillCircle(effect.x, effect.y, 19);
+                graphics.fillStyle(0xffe9a1, 0.95);
+                graphics.fillCircle(effect.x - 4, effect.y - 3, 8);
+            } else if (effect.type === "dash") {
+                graphics.lineStyle(12, 0x80eaff, 0.75);
+                graphics.strokeEllipse(effect.x, effect.y, 76, 100);
+            } else if (effect.type === "scythe-slash") {
+                var slashProgress = 1 - effect.remaining / 430;
+                graphics.lineStyle(10, 0xffd77b, 0.8 - slashProgress * 0.5);
+                graphics.beginPath();
+                graphics.moveTo(effect.x, effect.y - 36);
+                graphics.lineTo(effect.x + effect.direction * 28, effect.y - 18);
+                graphics.lineTo(effect.x + effect.direction * 42, effect.y + 8);
+                graphics.lineTo(effect.x + effect.direction * 30, effect.y + 32);
+                graphics.strokePath();
+                graphics.lineStyle(3, 0xffffff, 0.9 - slashProgress * 0.6);
+                graphics.lineBetween(effect.x, effect.y - 36,
+                    effect.x + effect.direction * 42, effect.y + 8);
+            } else if (effect.type === "storm-burst") {
+                var burstScale = 1 + (520 - effect.remaining) / 85;
+                graphics.lineStyle(7, 0x9feaff, effect.remaining / 520);
+                graphics.strokeCircle(effect.x, effect.y, 30 * burstScale);
+                graphics.lineStyle(3, 0xffe98a, effect.remaining / 700);
+                for (var ray = 0; ray < 8; ray += 1) {
+                    var angle = ray * Math.PI / 4;
+                    graphics.lineBetween(
+                        effect.x + Math.cos(angle) * 22 * burstScale,
+                        effect.y + Math.sin(angle) * 32 * burstScale,
+                        effect.x + Math.cos(angle) * 52 * burstScale,
+                        effect.y + Math.sin(angle) * 68 * burstScale
+                    );
+                }
+            } else if (effect.type === "parry-burst") {
+                var parryScale = 1 + (340 - effect.remaining) / 50;
+                graphics.lineStyle(6, 0xaaf5ff, effect.remaining / 340);
+                graphics.strokeCircle(effect.x, effect.y, 22 * parryScale);
+                graphics.lineStyle(3, 0xffe98a, 0.9);
+                graphics.lineBetween(effect.x - 22, effect.y - 22, effect.x + 22, effect.y + 22);
+                graphics.lineBetween(effect.x + 22, effect.y - 22, effect.x - 22, effect.y + 22);
+            }
+        }
+
+        function addStormCharge(amount) {
+            stormCharge = Phaser.Math.Clamp(stormCharge + amount, 0, 100);
+            document.getElementById("storm-charge").style.width = stormCharge + "%";
+            document.getElementById("storm-charge-value").textContent = String(stormCharge);
+        }
+
+        function damageBoss(amount, strongHit, chargeGain) {
+            if (!boss || !boss.active || bossDefeated) {
+                return;
+            }
+            bossHealth = Math.max(0, bossHealth - amount);
+            if (chargeGain) {
+                addStormCharge(chargeGain);
+            }
+            document.getElementById("boss-health").style.width = (bossHealth / bossMaxHealth * 100) + "%";
+            document.getElementById("boss-health-value").textContent = String(bossHealth);
+            boss.setTintFill(0xffffff);
+            this.time.delayedCall(110, function () {
+                if (boss && boss.active) {
+                    boss.clearTint();
+                }
+            });
+            if (strongHit) {
+                this.cameras.main.shake(220, 0.009);
+            }
+            if (bossHealth <= 0) {
+                defeatCronos.call(this);
+            }
+        }
+
+        function damagePlayer(amount, strongHit) {
+            if (gameOver || this.time.now < invulnerableUntil) {
+                return;
+            }
+            playerHealth = Math.max(0, playerHealth - amount);
+            invulnerableUntil = this.time.now + 720;
+            document.getElementById("player-health").style.width = playerHealth + "%";
+            document.getElementById("player-health-value").textContent = String(playerHealth);
+            player.setTintFill(0xffffff);
+            this.time.delayedCall(130, function () {
+                if (player && player.active) {
+                    player.clearTint();
+                }
+            });
+            this.cameras.main.shake(strongHit ? 240 : 140, strongHit ? 0.01 : 0.005);
+            if (playerHealth <= 0) {
+                gameOver = true;
+                this.physics.pause();
+                document.querySelector(".game-over-card").querySelector("h2").textContent =
+                    GODS[selectedGod].name + " foi derrotado";
+                document.querySelector(".game-over-card").querySelector("p:not(.eyebrow)").innerHTML =
+                    currentBossName + " venceu a batalha. Pontuação: <strong id=\"final-score\">" + score + "</strong>";
+                document.getElementById("final-score").textContent = String(score);
+                document.getElementById("restart-button").textContent = "Tentar novamente";
+                document.getElementById("game-over").hidden = false;
+            }
+        }
+
+        function handleBossCollision() {
+            damagePlayer.call(this, selectedGod === "zeus" ? 16 : 10, false);
         }
 
         function hitBossProjectile(playerSprite, projectile) {
             projectile.disableBody(true, true);
-            loseLife.call(this);
+            if (selectedGod === "zeus" && phase === 2) {
+                damagePlayer.call(this, 20, true);
+            } else {
+                loseLife.call(this);
+            }
         }
 
         function defeatCronos() {
             bossDefeated = true;
             bossState = "defeated";
             bossProjectiles.clear(true, true);
+            clearCombatEffects();
             document.getElementById("boss-hud").hidden = true;
             boss.setVelocity(0, 0);
             this.physics.pause();
@@ -1246,7 +2226,7 @@
             var card = document.querySelector(".game-over-card");
             card.querySelector("h2").textContent = "Fase concluída!";
             card.querySelector("p:not(.eyebrow)").innerHTML =
-                "Cronos foi derrotado. Pontuação: <strong id=\"final-score\">" + score + "</strong>";
+                currentBossName + " foi derrotado. Pontuação: <strong id=\"final-score\">" + score + "</strong>";
             document.getElementById("restart-button").textContent = "Jogar novamente";
             document.getElementById("game-over").hidden = false;
         }
@@ -1277,6 +2257,15 @@
         }
 
         function advancePhase() {
+            if (phaseTransitioning) {
+                return;
+            }
+            phaseTransitioning = true;
+            player.setVelocity(0, 0);
+            player.setTint(0xffffff);
+            this.time.delayedCall(900, function () {
+                phaseTransitioning = false;
+            });
             phase += 1;
             document.getElementById("phase").textContent = String(phase);
             player.setPosition(80, 530);
@@ -1338,8 +2327,45 @@
 
             if (selectedGod === "hades") {
                 playThunder();
+                showHadesFog(scene);
+                return;
             }
             showLightning(scene, selectedGod === "hades" ? 0xb77aff : 0xffe45c);
+        }
+
+        function showHadesFog(scene) {
+            var fog = scene.add.graphics().setDepth(18).setScrollFactor(0);
+            fog.fillStyle(0x03020a, 0.97);
+            fog.fillRect(0, 0, WIDTH, HEIGHT);
+            for (var shadow = 0; shadow < 14; shadow += 1) {
+                var startX = shadow * 78 - 30;
+                var startY = 25 + shadow * 43;
+                fog.lineStyle(12, shadow % 2 ? 0x080612 : 0x17102b, 0.8);
+                fog.beginPath();
+                fog.moveTo(startX, startY);
+                fog.lineTo(startX + 50, startY + 100);
+                fog.lineTo(startX - 35, startY + 230);
+                fog.lineTo(startX + 35, startY + 360);
+                fog.strokePath();
+            }
+
+            scene.tweens.add({
+                targets: fog,
+                alpha: 1,
+                duration: 180,
+                onComplete: function () {
+                    scene.time.delayedCall(500, function () {
+                        scene.tweens.add({
+                            targets: fog,
+                            alpha: 0,
+                            duration: 900,
+                            onComplete: function () {
+                                fog.destroy();
+                            }
+                        });
+                    });
+                }
+            });
         }
 
         function showLightning(scene, color) {
@@ -1372,36 +2398,65 @@
         }
 
         function showTsunami(scene) {
-            var wave = scene.add.graphics({ x: -210, y: 0 }).setDepth(18).setScrollFactor(0);
-            var waveWidth = 210;
-            wave.fillStyle(0x21c8e8, 0.78);
-            wave.beginPath();
-            wave.moveTo(0, HEIGHT - 145);
-            for (var x = 0; x <= waveWidth; x += 12) {
-                wave.lineTo(x, HEIGHT - 145 + Math.sin(x * 0.07) * 20);
+            var tsunami = scene.add.graphics({ x: 0, y: HEIGHT }).setDepth(18).setScrollFactor(0);
+            tsunami.fillStyle(0x075779, 0.96);
+            tsunami.fillRect(0, 0, WIDTH, HEIGHT);
+            tsunami.fillStyle(0x18b6d1, 0.76);
+            tsunami.beginPath();
+            tsunami.moveTo(0, 176);
+            for (var x = 0; x <= WIDTH; x += 16) {
+                tsunami.lineTo(x, 176 + Math.sin(x * 0.022) * 34 + Math.sin(x * 0.055) * 12);
             }
-            wave.lineTo(waveWidth, HEIGHT);
-            wave.lineTo(0, HEIGHT);
-            wave.closePath();
-            wave.fillPath();
-            wave.lineStyle(5, 0xd9fbff, 0.95);
-            wave.beginPath();
-            for (var foamX = 0; foamX <= waveWidth; foamX += 12) {
-                var foamY = HEIGHT - 145 + Math.sin(foamX * 0.07) * 20;
+            tsunami.lineTo(WIDTH, HEIGHT);
+            tsunami.lineTo(0, HEIGHT);
+            tsunami.closePath();
+            tsunami.fillPath();
+            tsunami.lineStyle(12, 0xe7ffff, 0.96);
+            tsunami.beginPath();
+            for (var foamX = 0; foamX <= WIDTH; foamX += 16) {
+                var crestY = 176 + Math.sin(foamX * 0.022) * 34 + Math.sin(foamX * 0.055) * 12;
                 if (foamX === 0) {
-                    wave.moveTo(foamX, foamY);
+                    tsunami.moveTo(foamX, crestY);
                 } else {
-                    wave.lineTo(foamX, foamY);
+                    tsunami.lineTo(foamX, crestY);
                 }
             }
-            wave.strokePath();
+            tsunami.strokePath();
+            tsunami.lineStyle(4, 0xb9f9ff, 0.75);
+            for (var foamLine = 0; foamLine < 6; foamLine += 1) {
+                tsunami.beginPath();
+                for (var streakX = 0; streakX <= WIDTH; streakX += 32) {
+                    var streakY = 248 + foamLine * 62 + Math.sin(streakX * 0.018 + foamLine) * 16;
+                    if (streakX === 0) {
+                        tsunami.moveTo(streakX, streakY);
+                    } else {
+                        tsunami.lineTo(streakX, streakY);
+                    }
+                }
+                tsunami.strokePath();
+            }
+            for (var spray = 0; spray < 44; spray += 1) {
+                tsunami.fillStyle(0xe4ffff, Phaser.Math.FloatBetween(0.35, 0.9));
+                tsunami.fillCircle(Phaser.Math.Between(0, WIDTH),
+                    Phaser.Math.Between(110, HEIGHT - 25),
+                    Phaser.Math.Between(2, 7));
+            }
             scene.tweens.add({
-                targets: wave,
-                x: WIDTH + 20,
-                duration: 1500,
-                ease: "Sine.easeInOut",
+                targets: tsunami,
+                y: 0,
+                duration: 850,
+                ease: "Sine.easeOut",
                 onComplete: function () {
-                    wave.destroy();
+                    scene.time.delayedCall(800, function () {
+                        scene.tweens.add({
+                            targets: tsunami,
+                            alpha: 0,
+                            duration: 850,
+                            onComplete: function () {
+                                tsunami.destroy();
+                            }
+                        });
+                    });
                 }
             });
         }
@@ -1436,9 +2491,9 @@
             noise.stop(now + duration);
         }
 
-        function startGame(godKey) {
+        function startGame(godKey, startingPhase) {
             selectedGod = godKey;
-            restartAtPhase = 1;
+            restartAtPhase = startingPhase || 1;
             gameStarted = true;
             if (!audioContext) {
                 var AudioContextType = window.AudioContext || window.webkitAudioContext;
@@ -1452,6 +2507,8 @@
             document.getElementById("welcome").hidden = true;
             document.getElementById("game-hud").hidden = false;
             document.getElementById("game-over").hidden = true;
+            document.getElementById("boss-hud").hidden = true;
+            document.getElementById("boss-controls-banner").hidden = true;
 
             if (sceneReady) {
                 game.scene.getScene("Olympus").scene.restart();
@@ -1460,8 +2517,11 @@
 
         function returnToMenu() {
             gameStarted = false;
+            phaseTransitioning = false;
             document.getElementById("game-hud").hidden = true;
             document.getElementById("game-over").hidden = true;
+            document.getElementById("boss-hud").hidden = true;
+            document.getElementById("boss-controls-banner").hidden = true;
             document.getElementById("welcome").hidden = false;
             if (sceneReady) {
                 game.scene.getScene("Olympus").scene.pause();
@@ -1469,7 +2529,8 @@
         }
 
         function restartGame() {
-            restartAtPhase = selectedGod === "zeus" && phase === 2 ? 2 : 1;
+            phaseTransitioning = false;
+            restartAtPhase = phase === 2 && (selectedGod === "zeus" || mythBossStarted) ? 2 : 1;
             if (sceneReady) {
                 game.scene.getScene("Olympus").scene.restart();
             }
@@ -1488,6 +2549,11 @@
         document.querySelectorAll("[data-god]").forEach(function (button) {
             button.addEventListener("click", function () {
                 startGame(button.getAttribute("data-god"));
+            });
+        });
+        document.querySelectorAll("[data-test-phase]").forEach(function (button) {
+            button.addEventListener("click", function () {
+                startGame(button.getAttribute("data-test-phase"), 2);
             });
         });
         document.getElementById("back-button").addEventListener("click", returnToMenu);
